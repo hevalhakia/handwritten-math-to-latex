@@ -1,0 +1,37 @@
+# Owner: Heval Haki Ata
+# train_samples: null = the whole training split
+run_name: smolvlm_crohme
+seed: 42
+dataset:
+  name: crohme
+  train_samples: null
+  eval_samples: 500
+  augment: true
+early_stopping:
+  patience: 3
+  eval_steps: 100
+  eval_loss_samples: 300
+model:
+  name: smolvlm
+  kwargs:
+    checkpoint: HuggingFaceTB/SmolVLM-500M-Instruct
+    use_lora: true
+    lora_r: 16
+    lora_alpha: 32
+    lora_dropout: 0.05
+    image_splitting: false
+    max_new_tokens: 256
+    gradient_checkpointing: true
+training:
+  num_train_epochs: 2
+  per_device_train_batch_size: 8
+  gradient_accumulation_steps: 2
+  learning_rate: 0.0002
+  weight_decay: 0.0
+  warmup_steps: 0.03
+  lr_scheduler_type: cosine
+  fp16: true
+  logging_steps: 25
+  dataloader_num_workers: 2
+eval:
+  batch_size: 8
